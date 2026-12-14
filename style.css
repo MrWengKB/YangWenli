@@ -1,9 +1,9 @@
 :root {
-  --bg: #0b1020;
-  --bg2: #121a33;
-  --card: rgba(255, 255, 255, 0.04);
+  --bg: #000;
+  --bg2: #0d0f17;
+  --card: rgba(10, 12, 20, 0.72);
   --line: rgba(255, 255, 255, 0.1);
-  --text: #e6e9f2;
+  --text: #f5f6fa;
   --muted: #9aa3bd;
   --gold: #e8c26a;
   --blue: #7fa6ff;
@@ -18,16 +18,11 @@ body {
   margin: 0;
   font-family: var(--sans);
   color: var(--text);
-  background:
-    radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent 51%),
-    radial-gradient(1px 1px at 70% 10%, #fff6 50%, transparent 51%),
-    radial-gradient(1px 1px at 85% 60%, #fff5 50%, transparent 51%),
-    radial-gradient(1px 1px at 40% 80%, #fff6 50%, transparent 51%),
-    radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
   background-color: var(--bg);
   line-height: 1.7;
 }
 a { color: var(--blue); }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
 
 .site-header { text-align: center; padding-top: 3rem; }
@@ -48,7 +43,7 @@ main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 
 .btn { padding: .45rem 1.4rem; border-color: var(--gold); color: var(--gold); }
 .btn:hover { background: rgba(232, 194, 106, .12); }
 
-.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; position: sticky; top: 0; z-index: 2; padding: .75rem 0; background: linear-gradient(var(--bg) 85%, transparent); }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; position: sticky; top: 0; z-index: 2; padding: .75rem 0; background: linear-gradient(rgba(0,0,0,.92) 85%, transparent); }
 #search, #book {
   font: inherit; color: var(--text); background: var(--bg2);
   border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem;
