@@ -3,6 +3,7 @@
 
   // Columns are found by header name, so adding a column (e.g. 日语) needs no code change.
   const COLUMN_RULES = [
+    ['note', /备注|附注|^notes?$/i],
     ['ja', /日语|日文|日本語|^ja(panese)?$/i],
     ['id', /序号|编号|^id$|^no\.?$/i],
     ['text', /语录|正文|中文|^text$|^zh$/i],
@@ -46,9 +47,10 @@
         ja: get(r, 'ja'),
         source: get(r, 'source'),
         theme: get(r, 'theme'),
+        note: get(r, 'note'),
       };
       q.book = bookOf(q.source);
-      q.search = (q.text + ' ' + q.ja + ' ' + q.source + ' ' + q.theme).toLowerCase();
+      q.search = (q.text + ' ' + q.ja + ' ' + q.source + ' ' + q.theme + ' ' + q.note).toLowerCase();
       return q;
     }).filter(q => q.text);
   }
@@ -91,6 +93,7 @@
       ja.lang = 'ja';
       li.appendChild(ja);
     }
+    if (q.note) li.appendChild(el('p', 'note', q.note));
     const meta = el('div', 'meta');
     const num = el('a', 'num', '#' + q.id);
     num.href = '#q' + q.id;

@@ -63,6 +63,7 @@ main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 
 .card.highlight { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232, 194, 106, .2); }
 .zh { font-family: var(--serif); font-size: 1.08rem; margin: 0; }
 .ja { font-family: var(--ja); color: var(--muted); margin: .6rem 0 0; padding-left: .8rem; border-left: 2px solid var(--line); }
+.note { margin: .6rem 0 0; font-size: .82rem; color: var(--muted); }
 .meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; margin-top: .8rem; font-size: .82rem; color: var(--muted); }
 .num { color: var(--gold); text-decoration: none; font-variant-numeric: tabular-nums; }
 .num:hover { text-decoration: underline; }
