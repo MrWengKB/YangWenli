@@ -145,7 +145,7 @@
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  fetch('quotes.csv', { cache: 'no-cache' })
+  fetch('quotes-zh-ja.csv', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(text => {
       load(parseCSV(text));
