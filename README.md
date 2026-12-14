@@ -19,3 +19,10 @@
 ## 来源与授权
 
 语录取自[维基语录「银河英雄传说」](https://zh.wikiquote.org/zh-cn/%E9%8A%80%E6%B2%B3%E8%8B%B1%E9%9B%84%E5%82%B3%E8%AA%AA)，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授权。
+
+## 其他页面
+
+- `timeline.html`：杨威利年表（宇宙历/帝国历对照，中日双栏）
+- `profile.html`：人物简介（基本资料、性格、嗜好、原作与动画差异、相关人物，中日对照）
+
+两页资料整理自中、日文维基百科（CC BY-SA 4.0，经改写、翻译），并参考 Gineipaedia、ニコニコ大百科。
