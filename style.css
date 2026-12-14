@@ -129,3 +129,4 @@ main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 
   .card { scroll-margin-top: 180px; padding: 1rem 1.1rem; }
   .tag { margin-left: 0; }
 }
+.person h3 .latin { font-family: var(--sans); font-style: italic; }
