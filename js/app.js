@@ -4,14 +4,24 @@
   // Columns are found by header name, so adding a column (e.g. 日语) needs no code change.
   const COLUMN_RULES = [
     ['note', /备注|附注|^notes?$/i],
+    ['book', /^book$/i],
     ['ja', /日语|日文|日本語|^ja(panese)?$/i],
     ['id', /序号|编号|^id$|^no\.?$/i],
-    ['text', /语录|正文|中文|^text$|^zh$/i],
+    ['text', /语录|正文|中文|^text$|^zh$|^quote$/i],
     ['source', /篇|章|出处|^source$/i],
     ['theme', /主题|分类|^theme$/i],
   ];
 
   const $ = sel => document.querySelector(sel);
+  const EN = document.documentElement.lang.startsWith('en');
+  const T = EN ? {
+    all: 'All', copy: 'Copy link to this quote', fail: 'Could not load the quotes. Please refresh and try again.',
+    total: n => `${n} quotes`, filtered: (n, t) => `Showing ${n} of ${t} quotes`, dash: '— ',
+  } : {
+    all: '全部', copy: '复制本句链接', fail: '语录加载失败，请稍后刷新重试。',
+    total: n => `共 ${n} 句`, filtered: (n, t) => `筛选出 ${n} / ${t} 句`, dash: '—— ',
+  };
+  const CSV = document.body.dataset.csv || 'quotes-zh-ja.csv';
   const state = { quotes: [], theme: '', book: '', query: '', jaOnly: false };
 
   function mapColumns(header) {
@@ -49,7 +59,7 @@
         theme: get(r, 'theme'),
         note: get(r, 'note'),
       };
-      q.book = bookOf(q.source);
+      q.book = get(r, 'book') || bookOf(q.source);
       q.search = (q.text + ' ' + q.ja + ' ' + q.source + ' ' + q.theme + ' ' + q.note).toLowerCase();
       return q;
     }).filter(q => q.text);
@@ -68,7 +78,7 @@
       b.addEventListener('click', () => { state.theme = value; render(); });
       box.appendChild(b);
     };
-    addChip('', '全部');
+    addChip('', T.all);
     themes.forEach(t => addChip(t, `${t} ${counts[t]}`));
 
     const books = [...new Set(state.quotes.map(q => q.book).filter(Boolean))];
@@ -97,7 +107,7 @@
     const meta = el('div', 'meta');
     const num = el('a', 'num', '#' + q.id);
     num.href = '#q' + q.id;
-    num.title = '复制本句链接';
+    num.title = T.copy;
     num.addEventListener('click', () => {
       const url = location.href.split('#')[0] + '#q' + q.id;
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
@@ -125,8 +135,8 @@
     const ol = $('#list');
     ol.replaceChildren(...list.map(card));
     $('#count').textContent = list.length === state.quotes.length
-      ? `共 ${list.length} 句`
-      : `筛选出 ${list.length} / ${state.quotes.length} 句`;
+      ? T.total(list.length)
+      : T.filtered(list.length, state.quotes.length);
   }
 
   function showHero() {
@@ -135,7 +145,7 @@
     const ja = $('#hero-ja');
     ja.textContent = q.ja;
     ja.hidden = !q.ja;
-    $('#hero-source').textContent = `—— ${q.source}  #${q.id}`;
+    $('#hero-source').textContent = `${T.dash}${q.source}  #${q.id}`;
   }
 
   function focusHash() {
@@ -148,7 +158,7 @@
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  fetch('quotes-zh-ja.csv', { cache: 'no-cache' })
+  fetch(CSV, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(text => {
       load(parseCSV(text));
@@ -158,13 +168,13 @@
       $('#hero-next').addEventListener('click', showHero);
       window.addEventListener('hashchange', () => {
         state.theme = ''; state.book = ''; state.query = ''; state.jaOnly = false;
-        $('#search').value = ''; $('#book').value = ''; $('#ja-only').checked = false;
+        $('#search').value = ''; $('#book').value = ''; if ($('#ja-only')) $('#ja-only').checked = false;
         render(); focusHash();
       });
       focusHash();
     })
     .catch(err => {
-      $('#hero-quote').textContent = '语录加载失败，请稍后刷新重试。';
+      $('#hero-quote').textContent = T.fail;
       console.error(err);
     });
 })();

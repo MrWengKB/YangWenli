@@ -130,3 +130,26 @@ main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 
   .tag { margin-left: 0; }
 }
 .person h3 .latin { font-family: var(--sans); font-style: italic; }
+
+/* Language switch (En / ZhJa) */
+.lang-switch { display: flex; justify-content: center; margin: .8rem auto 0; gap: 0; width: max-content; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: .78rem; }
+.lang-switch a { padding: .15rem .9rem; color: var(--muted); text-decoration: none; letter-spacing: .05em; }
+.lang-switch a + a { border-left: 1px solid var(--line); }
+.lang-switch a:hover { color: var(--gold); }
+.lang-switch a[aria-current] { background: var(--gold); color: var(--bg); }
+
+/* English version */
+html[lang="en"] { --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
+html[lang="en"] .site-header h1 { letter-spacing: .04em; padding-left: 0; }
+html[lang="en"] .site-nav a { letter-spacing: .03em; }
+html[lang="en"] .hero-label { letter-spacing: .12em; text-transform: uppercase; }
+html[lang="en"] .panel h2 { letter-spacing: .02em; }
+.timeline.single .tl-item { grid-template-columns: 1fr; }
+.facts.single .fact { grid-template-columns: 7.5rem 1fr; }
+.kana { margin-left: .7em; color: var(--muted); font-family: var(--ja); font-size: .8em; font-weight: 400; opacity: .75; }
+.person h3 .kana { font-size: .78rem; }
+.prose p { margin: 0 0 .6rem; font-size: .95rem; }
+.prose ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; }
+.prose li { margin-bottom: .5rem; }
+.prose b { color: var(--gold); font-weight: 600; }
+@media (max-width: 640px) { .facts.single .fact { grid-template-columns: 1fr; } }

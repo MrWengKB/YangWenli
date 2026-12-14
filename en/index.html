@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yang Wen-li Quotes</title>
+  <meta name="description" content="Quotes of Yang Wen-li from Legend of the Galactic Heroes, browsable and searchable by theme and volume.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:image" content="../img/yang.jpg">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="alternate" hreflang="zh-CN" href="../">
+  <script src="../js/lang.js?v=6"></script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LVJJ4GY9FC');
+  </script>
+</head>
+<body data-csv="../quotes-en.csv">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <img class="portrait" src="../img/yang.jpg" alt="Yang Wen-li" width="120" height="120" onerror="this.remove()">
+    <h1>Yang Wen-li Quotes</h1>
+    <p class="subtitle"><i>Legend of the Galactic Heroes</i> · Commander of the 13th Fleet, Free Planets Alliance</p>
+  </header>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="./" aria-current="page">Quotes</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+
+  <main>
+    <section class="hero" aria-live="polite">
+      <div class="hero-label">Random quote</div>
+      <blockquote id="hero-quote" class="hero-quote">Loading...</blockquote>
+      <p id="hero-ja" class="hero-ja" hidden></p>
+      <p id="hero-source" class="hero-source"></p>
+      <button id="hero-next" class="btn" type="button">Another one</button>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search quotes, chapters..." autocomplete="off">
+      <select id="book" aria-label="Volume"><option value="">All volumes</option></select>
+      <div id="themes" class="chips" role="group" aria-label="Themes"></div>
+    </section>
+
+    <p id="count" class="count"></p>
+    <ol id="list" class="list"></ol>
+  </main>
+
+  <footer class="site-footer">
+    <p>Quotes selected from
+      <a href="https://zh.wikiquote.org/zh-cn/%E9%8A%80%E6%B2%B3%E8%8B%B1%E9%9B%84%E5%82%B3%E8%AA%AA" target="_blank" rel="noopener">Chinese Wikiquote, "Legend of the Galactic Heroes"</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), organized and categorized.
+      Original work: <i>Legend of the Galactic Heroes</i> by Yoshiki Tanaka.</p>
+    <p>The English translations are this site's own: made from the original Japanese where it is available, and from the Chinese translation otherwise. They are not the official English edition.</p>
+    <p><a href="https://github.com/MrWengKB/YangWenli" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script src="../js/stars.js?v=6"></script>
+  <script src="../js/csv.js?v=6"></script>
+  <script src="../js/app.js?v=6"></script>
+</body>
+</html>

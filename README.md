@@ -20,6 +20,12 @@
 
 语录取自[维基语录「银河英雄传说」](https://zh.wikiquote.org/zh-cn/%E9%8A%80%E6%B2%B3%E8%8B%B1%E9%9B%84%E5%82%B3%E8%AA%AA)，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授权。
 
+## 英文版
+
+`en/` 目录是英文版网站（`en/index.html`、`en/timeline.html`、`en/profile.html`），语录数据在 `quotes-en.csv`（id, quote, source, book, theme, note），序号与中日版相同，`#q序号` 链接两边通用。英文语录为本站自译：有日文的从日文译，日文只对应部分的，该部分从日文译、其余从中文译，没有日文的从中文译。专有名词拼法以英文维基百科为准（维基百科没有的参考 Gineipaedia）。
+
+每页导航下方有 En / ZhJa 切换，选择存在 localStorage，下次打开会自动进入所选语言。
+
 ## 其他页面
 
 - `timeline.html`：杨威利年表（宇宙历/帝国历对照，中日双栏）
