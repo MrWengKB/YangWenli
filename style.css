@@ -1,0 +1,81 @@
+:root {
+  --bg: #0b1020;
+  --bg2: #121a33;
+  --card: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #e6e9f2;
+  --muted: #9aa3bd;
+  --gold: #e8c26a;
+  --blue: #7fa6ff;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --ja: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 10%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 60%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 80%, #fff6 50%, transparent 51%),
+    radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
+  background-color: var(--bg);
+  line-height: 1.7;
+}
+a { color: var(--blue); }
+main, .site-header, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+
+.site-header { text-align: center; padding-top: 3rem; }
+.site-header h1 { font-family: var(--serif); font-size: clamp(2rem, 6vw, 3rem); letter-spacing: .3em; margin: 0; color: var(--gold); padding-left: .3em; }
+.subtitle { color: var(--muted); margin: .25rem 0 0; font-size: .95rem; }
+
+.hero { margin: 2.5rem 0; padding: 2rem 1.75rem; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: center; }
+.hero-label { color: var(--muted); font-size: .8rem; letter-spacing: .2em; }
+.hero-quote { font-family: var(--serif); font-size: clamp(1.2rem, 3.2vw, 1.55rem); margin: 1rem 0; line-height: 1.8; }
+.hero-ja { font-family: var(--ja); color: var(--muted); margin: -.25rem 0 1rem; }
+.hero-source { color: var(--muted); font-size: .9rem; margin: 0 0 1.25rem; }
+
+.btn, .chip, .tag {
+  font: inherit; cursor: pointer; color: var(--text);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.btn { padding: .45rem 1.4rem; border-color: var(--gold); color: var(--gold); }
+.btn:hover { background: rgba(232, 194, 106, .12); }
+
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; position: sticky; top: 0; z-index: 2; padding: .75rem 0; background: linear-gradient(var(--bg) 85%, transparent); }
+#search, #book {
+  font: inherit; color: var(--text); background: var(--bg2);
+  border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem;
+}
+#search { flex: 1 1 220px; }
+#book { flex: 0 1 auto; }
+.check { color: var(--muted); font-size: .9rem; display: flex; gap: .35rem; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; width: 100%; }
+.chip { padding: .2rem .8rem; font-size: .85rem; color: var(--muted); }
+.chip:hover, .tag:hover { border-color: var(--gold); color: var(--gold); }
+.chip.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+.count { color: var(--muted); font-size: .85rem; margin: .5rem 0; }
+.list { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1rem; }
+.card { padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color .3s, box-shadow .3s; }
+.card.highlight { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232, 194, 106, .2); }
+.zh { font-family: var(--serif); font-size: 1.08rem; margin: 0; }
+.ja { font-family: var(--ja); color: var(--muted); margin: .6rem 0 0; padding-left: .8rem; border-left: 2px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; margin-top: .8rem; font-size: .82rem; color: var(--muted); }
+.num { color: var(--gold); text-decoration: none; font-variant-numeric: tabular-nums; }
+.num:hover { text-decoration: underline; }
+.tag { padding: .05rem .6rem; font-size: .78rem; color: var(--muted); margin-left: auto; }
+
+.site-footer { color: var(--muted); font-size: .82rem; text-align: center; padding-bottom: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+
+@media (max-width: 560px) {
+  .hero { padding: 1.5rem 1.1rem; }
+  .card { padding: 1rem 1.1rem; }
+  .tag { margin-left: 0; }
+}
